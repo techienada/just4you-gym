@@ -1,13 +1,13 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { background: #f8f6ff; color: #1e1030; font-family: 'Segoe UI', sans-serif; }
+body { background: #f7f5eb; color: #1e1030; font-family: 'Segoe UI', sans-serif; overflow-x: hidden; }
 #root { animation: pageFadeIn 0.45s ease; }
 .app-shell-loader {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #f3f0ff, #f8f6ff, #ede8ff);
+  background: linear-gradient(135deg, #f3f7e9, #f7f5eb, #edf3e2);
 }
 .app-shell-loader__card {
   display: flex;
@@ -17,18 +17,104 @@ body { background: #f8f6ff; color: #1e1030; font-family: 'Segoe UI', sans-serif;
   padding: 24px 28px;
   border-radius: 24px;
   background: rgba(255, 255, 255, 0.8);
-  border: 1px solid #e9ddfb;
-  box-shadow: 0 16px 40px rgba(108, 63, 196, 0.08);
-  color: #6743a4;
+  border: 1px solid #ded7c2;
+  box-shadow: 0 16px 40px rgba(93, 112, 68, 0.08);
+  color: #4c6534;
   font-weight: 800;
 }
 .app-shell-loader__dot {
   width: 18px;
   height: 18px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #9b7ed4, #6c3fc4);
+  background: linear-gradient(135deg, #9cb804, #5a743a);
   animation: pulseDot 0.9s ease-in-out infinite alternate;
 }
+.exercise-preview {
+  min-height: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 55%, #f5f8ed 0, #eef2e4 72%);
+  color: #5a743a;
+}
+.exercise-preview svg { width: 100%; max-width: 210px; height: 92px; }
+.exercise-preview--compact { min-height: 112px; }
+.exercise-preview--compact svg { height: 98px; }
+.exercise-preview:not(.exercise-preview--compact) { min-height: 158px; }
+.exercise-preview:not(.exercise-preview--compact) svg { height: 128px; }
+.exercise-preview span { margin-top: -3px; font-size: 10px; font-weight: 700; }
+.exercise-preview__head { fill: #9cb804; }
+.exercise-preview__body, .exercise-preview__arm, .exercise-preview__leg, .exercise-preview__ground { fill: none; stroke: #4c6534; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.exercise-preview__ground { stroke: #c7d1b6; stroke-width: 2; }
+.exercise-preview__weight { fill: #9cb804; stroke: #4c6534; stroke-width: 1.5; }
+.exercise-preview__motion { fill: none; stroke: #aecb7a; stroke-width: 2; stroke-dasharray: 3 4; stroke-linecap: round; animation: exerciseMotion 1.2s ease-in-out infinite alternate; }
+.exercise-preview__figure { transform-box: fill-box; transform-origin: center bottom; animation: exerciseBounce 1.8s ease-in-out infinite; }
+.exercise-art__head { fill: #9cb804; stroke: #4c6534; stroke-width: 1.5; }
+.exercise-art__body, .exercise-art__limb { fill: none; stroke: #4c6534; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; }
+.exercise-art__floor { stroke: #bdcba9; stroke-width: 1.5; stroke-linecap: round; }
+.exercise-art__skin { fill: #e8b995; stroke: #815d46; stroke-width: .8; }
+.exercise-art__hair { fill: #49352e; }
+.exercise-art__torso { fill: none; stroke: #7d9f42; stroke-width: 13; stroke-linecap: round; }
+.exercise-art__arm { fill: none; stroke: #d6a47e; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.exercise-art__leg { fill: none; stroke: #55506d; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.exercise-art__shoe { fill: #313047; stroke: #fff; stroke-width: .6; }
+.exercise-frame { fill: #f5f8ed; stroke: #d8e1ca; stroke-width: 1.5; animation-duration: 3.2s; animation-iteration-count: infinite; }
+.exercise-frame--start { animation-name: highlightStart; }
+.exercise-frame--finish { animation-name: highlightFinish; }
+.exercise-frame__label { fill: #4c6534; font-size: 8px; font-weight: 900; letter-spacing: .6px; }
+.exercise-art__pose { animation: exercisePose 1.6s ease-in-out infinite alternate; }
+.exercise-art__pose--start { opacity: .34; animation-name: exerciseStartPose; }
+.exercise-art__pose--finish { opacity: .95; animation-name: exerciseFinishPose; }
+.exercise-art__pose--finish .exercise-art__head { fill: #b0ca32; }
+.exercise-art__equipment { fill: #d9e3cc; stroke: #738b4e; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.exercise-art__weight { fill: none; stroke: #9cb804; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.exercise-art__band { fill: none; stroke: #a36b9c; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 3 2; }
+.exercise-art__arrow { fill: none; stroke: #aecb7a; stroke-width: 2; stroke-dasharray: 3 4; stroke-linecap: round; animation: exerciseMotion 1.2s ease-in-out infinite alternate; }
+.exercise-art__arrow-head { fill: none; stroke: #aecb7a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.exercise-preview--squat .exercise-preview__figure, .exercise-preview--lunge .exercise-preview__figure, .exercise-preview--bridge .exercise-preview__figure { animation-name: exerciseDip; }
+.exercise-preview--hinge .exercise-preview__figure, .exercise-preview--row .exercise-preview__figure, .exercise-preview--fly .exercise-preview__figure { animation-name: exerciseHinge; }
+.exercise-preview--push .exercise-preview__figure, .exercise-preview--overhead .exercise-preview__figure, .exercise-preview--extension .exercise-preview__figure { animation-name: exercisePress; }
+.exercise-preview--curl .exercise-preview__arm, .exercise-preview--raise .exercise-preview__arm, .exercise-preview--pull .exercise-preview__arm { transform-box: fill-box; transform-origin: center; animation: exerciseArms 1.5s ease-in-out infinite; }
+.exercise-preview--plank .exercise-preview__figure, .exercise-preview--floor .exercise-preview__figure, .exercise-preview--crunch .exercise-preview__figure { animation-name: exerciseFloor; }
+.exercise-preview--cardio .exercise-preview__figure, .exercise-preview--march .exercise-preview__figure { animation-name: exerciseCardio; }
+.exercise-preview--stretch .exercise-preview__figure { animation-name: exerciseStretch; }
+@keyframes exerciseDip { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(9px) scaleY(.88); } }
+@keyframes exerciseHinge { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(13deg) translateY(3px); } }
+@keyframes exercisePress { 0%, 100% { transform: translateY(3px); } 50% { transform: translateY(-5px); } }
+@keyframes exerciseArms { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(12deg); } }
+@keyframes exerciseFloor { 0%, 100% { transform: translateY(4px) scaleY(.88); } 50% { transform: translateY(8px) scaleY(.78); } }
+@keyframes exerciseCardio { 0%, 100% { transform: translateY(1px) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(2deg); } }
+@keyframes exerciseStretch { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(7deg); } }
+@keyframes exerciseBounce { 0%, 100% { transform: translateY(1px); } 50% { transform: translateY(-4px); } }
+@keyframes exerciseMotion { from { opacity: .3; transform: translateY(-3px); } to { opacity: 1; transform: translateY(3px); } }
+@keyframes exerciseStartPose { from { opacity: .95; } to { opacity: .12; } }
+@keyframes exerciseFinishPose { from { opacity: .12; } to { opacity: .95; } }
+@keyframes highlightStart { 0%, 44% { fill: #e4edcf; stroke: #88a848; stroke-width: 3; } 50%, 94% { fill: #f5f8ed; stroke: #d8e1ca; stroke-width: 1.5; } 100% { fill: #e4edcf; stroke: #88a848; stroke-width: 3; } }
+@keyframes highlightFinish { 0%, 44% { fill: #f5f8ed; stroke: #d8e1ca; stroke-width: 1.5; } 50%, 94% { fill: #e4edcf; stroke: #88a848; stroke-width: 3; } 100% { fill: #f5f8ed; stroke: #d8e1ca; stroke-width: 1.5; } }
+@media (prefers-reduced-motion: reduce) { .exercise-preview *, .exercise-preview::before { animation: none !important; } }
+.exercise-preview-button { display: block; width: 100%; border: 0; padding: 0; background: transparent; color: inherit; cursor: zoom-in; text-align: center; }
+.exercise-preview-button__hint { display: block; margin: 3px 0 0; color: #5a743a; font-size: 10px; font-weight: 800; }
+.exercise-detail-backdrop { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(20, 22, 16, .72); }
+.exercise-detail-modal { width: min(900px, 100%); max-height: min(92vh, 820px); overflow: auto; padding: 20px; border: 1px solid #dfe5d3; border-radius: 18px; background: #fffdf8; box-shadow: 0 24px 80px rgba(0,0,0,.35); }
+.exercise-detail-back { border: 0; border-radius: 9px; padding: 9px 12px; background: #e9efdd; color: #40562c; font-weight: 800; cursor: pointer; }
+.exercise-detail-modal__content { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(240px, .9fr); gap: 22px; margin-top: 18px; }
+.exercise-detail-modal h3 { color: #1e1030; font-size: 24px; }
+.exercise-detail-meta { margin: 5px 0 14px; color: #6d705f; font-size: 13px; }
+.exercise-detail-modal .exercise-preview { min-height: 290px; border: 1px solid #e1e7d7; border-radius: 14px; }
+.exercise-detail-modal .exercise-preview svg { width: min(100%, 460px); height: 238px; }
+.exercise-detail-modal .exercise-preview span { font-size: 13px; }
+.exercise-pixabay-link { display: inline-block; margin-top: 12px; color: #4c6534; font-weight: 800; }
+.exercise-pixabay-note { margin-top: 6px; color: #6d705f; font-size: 12px; line-height: 1.5; }
+.exercise-detail-instructions { padding: 16px; border-radius: 13px; background: #f2f5ea; color: #4c5144; }
+.exercise-detail-instructions h4 { margin-bottom: 9px; color: #40562c; font-size: 17px; }
+.exercise-detail-instructions ol { padding-left: 20px; font-size: 14px; line-height: 1.65; }
+.exercise-detail-instructions li { padding-left: 3px; margin: 0 0 10px; }
+.exercise-detail-add { width: 100%; margin-top: 12px; border: 0; border-radius: 9px; padding: 11px; background: #5a743a; color: white; font-weight: 800; cursor: pointer; }
+@media (max-width: 650px) { .exercise-detail-backdrop { padding: 8px; } .exercise-detail-modal { padding: 14px; } .exercise-detail-modal__content { grid-template-columns: 1fr; gap: 14px; } .exercise-detail-modal .exercise-preview { min-height: 230px; } .exercise-detail-modal .exercise-preview svg { height: 185px; } }
 body, button, a, input, select, textarea, div, section, article, nav {
   transition:
     background-color 0.25s ease,
@@ -38,17 +124,25 @@ body, button, a, input, select, textarea, div, section, article, nav {
     transform 0.25s ease,
     opacity 0.25s ease;
 }
-input::placeholder { color: #b8a8d0; }
+input::placeholder { color: #9a9b83; }
 input:focus,
 select:focus,
-textarea:focus { border-color: #9b7ed4 !important; box-shadow: 0 0 0 3px rgba(155,126,212,0.15) !important; outline: none; }
+textarea:focus { border-color: #9cb804 !important; box-shadow: 0 0 0 3px rgba(137,153,103,0.15) !important; outline: none; }
 button { transition: all 0.2s ease; }
 button:hover { opacity: 0.92; transform: translateY(-1px); }
 a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { opacity: 0.95; }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #5a743a;
+  outline-offset: 3px;
+}
 ::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: #f8f6ff; }
-::-webkit-scrollbar-thumb { background: #9b7ed4; border-radius: 10px; }
+::-webkit-scrollbar-track { background: #f7f5eb; }
+::-webkit-scrollbar-thumb { background: #9cb804; border-radius: 10px; }
 
 @keyframes pageFadeIn {
   from {
@@ -72,6 +166,16 @@ a:hover { opacity: 0.95; }
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Mobile utilities */
 @media (max-width: 768px) {
   .desktop-only { display: none !important; }
@@ -90,6 +194,7 @@ a:hover { opacity: 0.95; }
   .trainer-grid { grid-template-columns: 1fr !important; }
   .mobile-stack { flex-direction: column !important; align-items: stretch !important; }
   .mobile-stack > * { width: 100% !important; }
+  .t-member-row { flex-direction: column !important; align-items: stretch !important; }
   .mobile-center-text { text-align: center !important; }
   .footer-stack { grid-template-columns: 1fr !important; }
 }

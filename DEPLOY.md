@@ -9,6 +9,23 @@ Set these in your hosting dashboard:
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_KEY`
 
+Use the project's Supabase **publishable/anon** key for `VITE_SUPABASE_KEY`. Never put a service-role key in a `VITE_` variable or browser code.
+
+### Supabase Edge Functions
+
+Trainer creation and owner-managed trainer password changes require the `create-account` and `reset-member-password` functions. Deploy them to the same Supabase project configured in the website:
+
+```powershell
+npx supabase login
+npx supabase link --project-ref eryaxgsfhscgihnsmxer
+npx supabase functions deploy create-account
+npx supabase functions deploy reset-member-password
+```
+
+In the Supabase Dashboard, confirm both functions show **ACTIVE**. Their server-side owner checks remain required; do not disable JWT verification. The Edge Functions use Supabase's built-in `SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `SUPABASE_SERVICE_ROLE_KEY` secrets.
+
+For local development on another device, the exact `http://<computer-LAN-IP>:5173` origin must be listed in both function CORS allow-lists and the functions redeployed. Production domains are listed separately in the function source.
+
 If using automatic MSG91 renewal reminders through the Vercel relay, also add:
 
 - `RENEWAL_RELAY_SECRET`
@@ -24,9 +41,9 @@ You can copy the names from [.env.example](C:/Users/AD/OneDrive/Desktop/Just4you
 
 ### Recommended launch flow
 
-1. Import this folder into Vercel.
+1. Import this folder into Vercel with the project root set to this app directory.
 2. Add the two `VITE_...` environment variables.
-3. Deploy the site.
+3. Deploy the site. Vercel uses the default Vite build command (`npm run build`) and output directory (`dist`).
 4. Add your custom domain in Vercel.
 5. Update the domain DNS records where your domain is managed.
 

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { supabase } from "../supabase";
 
 const UPI_ID = "919014944750@axlm";
@@ -12,19 +12,21 @@ export default function PaymentPage({ member, onBack }) {
   const [payments, setPayments] = useState([]);
 
   const packages = [
-    { name: "Monthly", amount: 1300, color: "#f3f0ff", border: "#9b7ed4" },
-    { name: "3 Months", amount: 3300, color: "#ede8ff", border: "#6c3fc4" },
-    { name: "Protein Package", amount: 5500, color: "#f0fdf4", border: "#16a34a" },
+    { name: "Monthly", amount: 1500, color: "#f3f7e9", border: "#9cb804" },
+    { name: "3 Months", amount: 3600, color: "#edf3e2", border: "#5a743a" },
+    { name: "6 Months", amount: 6000, color: "#f0fdf4", border: "#16a34a" },
+    { name: "One Year", amount: 10000, color: "#fefce8", border: "#ca8a04" },
+    { name: "Protein Shake", amount: 6000, color: "#f0fdf4", border: "#16a34a" },
     { name: "Personal Trainer", amount: 5000, color: "#eff6ff", border: "#2563eb" },
   ];
 
-  useEffect(() => { fetchPayments(); }, []);
-
-  async function fetchPayments() {
+  const fetchPayments = useCallback(async () => {
     const { data } = await supabase.from("upi_payments").select("*")
       .eq("member_id", member.id).order("submitted_at", { ascending: false }).limit(5);
     setPayments(data || []);
-  }
+  }, [member.id]);
+
+  useEffect(() => { fetchPayments(); }, [fetchPayments]);
 
   function getUPILink(app) {
     const amount = selectedPkg?.amount || 0;
@@ -37,34 +39,31 @@ export default function PaymentPage({ member, onBack }) {
 
   async function handlePaid() {
     setLoading(true);
-    await supabase.from("upi_payments").insert([{
+    const { error } = await supabase.from("upi_payments").insert([{
       member_id: member.id,
+      gym_id: member.gym_id || null,
       member_name: member.full_name,
       amount: selectedPkg.amount,
       package_type: selectedPkg.name,
       status: "pending",
       submitted_at: new Date().toISOString(),
     }]);
-    await supabase.from("members").update({
-      payment_status: "pending",
-      last_payment_amount: selectedPkg.amount,
-      package_type: selectedPkg.name,
-    }).eq("id", member.id);
     setLoading(false);
+    if (error) return;
     setStep("done");
     fetchPayments();
   }
 
   const p = {
-    primary: "#8e6bcc",
-    dark: "#6743a4",
-    soft: "#efe5ff",
-    border: "#eadcf8",
-    text: "#7f6f9f",
+    primary: "#9cb804",
+    dark: "#4c6534",
+    soft: "#e8e2cf",
+    border: "#ded7c2",
+    text: "#6d705f",
   };
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f8f6ff", fontFamily: "'Segoe UI', sans-serif", color: "#1e1030" }}>
+    <div style={{ minHeight: "100vh", background: "#f7f5eb", fontFamily: "'Segoe UI', sans-serif", color: "#1e1030" }}>
       <style>{`
         @media(max-width:768px){
           .pay-grid{grid-template-columns:1fr!important}
@@ -78,7 +77,7 @@ export default function PaymentPage({ member, onBack }) {
       `}</style>
 
       {/* Header */}
-      <div style={{ background: "#fff", borderBottom: `1px solid ${p.border}`, padding: "0 24px", height: 64, display: "flex", justifyContent: "space-between", alignItems: "center", boxShadow: "0 2px 12px rgba(108,63,196,0.08)", position: "sticky", top: 0, zIndex: 50 }}>
+      <div style={{ background: "#fff", borderBottom: `1px solid ${p.border}`, padding: "0 24px", height: 64, display: "flex", justifyContent: "space-between", alignItems: "center", boxShadow: "0 2px 12px rgba(93,112,68,0.08)", position: "sticky", top: 0, zIndex: 50 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div style={{ width: 34, height: 34, borderRadius: 10, background: `linear-gradient(135deg,${p.primary},${p.dark})`, color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 12 }}>J4Y</div>
           <div>
@@ -93,7 +92,7 @@ export default function PaymentPage({ member, onBack }) {
 
         {/* Payment history strip */}
         {payments.length > 0 && (
-          <div style={{ background: "#fff", border: `1px solid ${p.border}`, borderRadius: 16, padding: "16px 20px", marginBottom: 24, boxShadow: "0 2px 12px rgba(108,63,196,0.06)" }}>
+          <div style={{ background: "#fff", border: `1px solid ${p.border}`, borderRadius: 16, padding: "16px 20px", marginBottom: 24, boxShadow: "0 2px 12px rgba(93,112,68,0.06)" }}>
             <p style={{ margin: "0 0 12px", fontSize: 12, fontWeight: 700, color: p.text, letterSpacing: 0.5 }}>RECENT PAYMENTS</p>
             {payments.map((pay) => (
               <div key={pay.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 0", borderBottom: `1px solid ${p.border}` }}>
@@ -127,7 +126,7 @@ export default function PaymentPage({ member, onBack }) {
               {packages.map((pkg) => (
                 <div key={pkg.name} className="pkg-card"
                   onClick={() => setSelectedPkg(pkg)}
-                  style={{ background: selectedPkg?.name === pkg.name ? pkg.color : "#fff", border: `2px solid ${selectedPkg?.name === pkg.name ? pkg.border : p.border}`, borderRadius: 18, padding: "20px 22px", cursor: "pointer", boxShadow: selectedPkg?.name === pkg.name ? `0 8px 28px ${pkg.border}33` : "0 2px 12px rgba(108,63,196,0.06)" }}>
+                  style={{ background: selectedPkg?.name === pkg.name ? pkg.color : "#fff", border: `2px solid ${selectedPkg?.name === pkg.name ? pkg.border : p.border}`, borderRadius: 18, padding: "20px 22px", cursor: "pointer", boxShadow: selectedPkg?.name === pkg.name ? `0 8px 28px ${pkg.border}33` : "0 2px 12px rgba(93,112,68,0.06)" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 8 }}>
                     <h3 style={{ margin: 0, fontSize: 16, fontWeight: 800, color: "#1e1030" }}>{pkg.name}</h3>
                     {selectedPkg?.name === pkg.name && <span style={{ background: pkg.border, color: "#fff", padding: "2px 10px", borderRadius: 20, fontSize: 11, fontWeight: 800 }}>✓</span>}
@@ -137,7 +136,7 @@ export default function PaymentPage({ member, onBack }) {
               ))}
             </div>
             <button onClick={() => selectedPkg && setStep("pay")} className="hover-btn"
-              style={{ width: "100%", padding: 16, borderRadius: 14, border: "none", background: selectedPkg ? `linear-gradient(135deg,${p.primary},${p.dark})` : "#e0d7f5", color: "#fff", fontWeight: 800, cursor: selectedPkg ? "pointer" : "not-allowed", fontSize: 16, boxShadow: selectedPkg ? "0 8px 24px rgba(108,63,196,0.3)" : "none" }}>
+              style={{ width: "100%", padding: 16, borderRadius: 14, border: "none", background: selectedPkg ? `linear-gradient(135deg,${p.primary},${p.dark})` : "#d8d4bf", color: "#fff", fontWeight: 800, cursor: selectedPkg ? "pointer" : "not-allowed", fontSize: 16, boxShadow: selectedPkg ? "0 8px 24px rgba(93,112,68,0.3)" : "none" }}>
               Continue to Payment →
             </button>
           </div>
@@ -166,7 +165,7 @@ export default function PaymentPage({ member, onBack }) {
               {/* Left — QR + UPI apps */}
               <div>
                 {/* QR Code */}
-                <div style={{ background: "#fff", border: `1px solid ${p.border}`, borderRadius: 20, padding: 24, marginBottom: 16, textAlign: "center", boxShadow: "0 4px 20px rgba(108,63,196,0.08)" }}>
+                <div style={{ background: "#fff", border: `1px solid ${p.border}`, borderRadius: 20, padding: 24, marginBottom: 16, textAlign: "center", boxShadow: "0 4px 20px rgba(93,112,68,0.08)" }}>
                   <p style={{ margin: "0 0 16px", fontSize: 12, fontWeight: 700, color: p.text, letterSpacing: 0.5 }}>SCAN & PAY</p>
                   {/* QR Code generated from UPI string */}
                   <div style={{ position: "relative", display: "inline-block", marginBottom: 14 }}>
@@ -184,7 +183,7 @@ export default function PaymentPage({ member, onBack }) {
                 </div>
 
                 {/* UPI App buttons */}
-                <div style={{ background: "#fff", border: `1px solid ${p.border}`, borderRadius: 20, padding: 20, boxShadow: "0 4px 20px rgba(108,63,196,0.08)" }}>
+                <div style={{ background: "#fff", border: `1px solid ${p.border}`, borderRadius: 20, padding: 20, boxShadow: "0 4px 20px rgba(93,112,68,0.08)" }}>
                   <p style={{ margin: "0 0 14px", fontSize: 12, fontWeight: 700, color: p.text, letterSpacing: 0.5 }}>OR OPEN UPI APP</p>
                   <div className="app-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
                     {[
@@ -206,7 +205,7 @@ export default function PaymentPage({ member, onBack }) {
               {/* Right — Steps + Confirm */}
               <div>
                 {/* How to pay */}
-                <div style={{ background: "#fff", border: `1px solid ${p.border}`, borderRadius: 20, padding: 22, marginBottom: 16, boxShadow: "0 4px 20px rgba(108,63,196,0.08)" }}>
+                <div style={{ background: "#fff", border: `1px solid ${p.border}`, borderRadius: 20, padding: 22, marginBottom: 16, boxShadow: "0 4px 20px rgba(93,112,68,0.08)" }}>
                   <p style={{ margin: "0 0 16px", fontSize: 12, fontWeight: 700, color: p.text, letterSpacing: 0.5 }}>HOW TO PAY</p>
                   {[
                     ["1️⃣", "Scan QR or tap your UPI app above"],
@@ -254,7 +253,7 @@ export default function PaymentPage({ member, onBack }) {
               Your payment of <strong style={{ color: p.dark }}>₹{selectedPkg?.amount.toLocaleString("en-IN")}</strong> for <strong style={{ color: p.dark }}>{selectedPkg?.name}</strong> has been submitted.<br />
               The trainer will confirm it within 24 hours. 🌸
             </p>
-            <div style={{ background: "#fff", border: `1px solid ${p.border}`, borderRadius: 20, padding: 24, maxWidth: 380, margin: "0 auto 32px", boxShadow: "0 4px 20px rgba(108,63,196,0.08)" }}>
+            <div style={{ background: "#fff", border: `1px solid ${p.border}`, borderRadius: 20, padding: 24, maxWidth: 380, margin: "0 auto 32px", boxShadow: "0 4px 20px rgba(93,112,68,0.08)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
                 <div style={{ width: 48, height: 48, borderRadius: "50%", background: "#fffbeb", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 24, flexShrink: 0 }}>⏳</div>
                 <div style={{ textAlign: "left" }}>
@@ -264,7 +263,7 @@ export default function PaymentPage({ member, onBack }) {
               </div>
             </div>
             <button onClick={onBack} className="hover-btn"
-              style={{ padding: "14px 32px", borderRadius: 14, border: "none", background: `linear-gradient(135deg,${p.primary},${p.dark})`, color: "#fff", fontWeight: 800, cursor: "pointer", fontSize: 15, boxShadow: "0 8px 24px rgba(108,63,196,0.3)" }}>
+              style={{ padding: "14px 32px", borderRadius: 14, border: "none", background: `linear-gradient(135deg,${p.primary},${p.dark})`, color: "#fff", fontWeight: 800, cursor: "pointer", fontSize: 15, boxShadow: "0 8px 24px rgba(93,112,68,0.3)" }}>
               Back to Dashboard
             </button>
           </div>
