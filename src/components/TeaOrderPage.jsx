@@ -7,7 +7,7 @@ const UPI_NAME = "Amatul Gaffar";
 const UPI_NOTE = "Just4You Tea Order";
 
 const teaProducts = [
-  { id: "green-tea", badge: "GT", icon: "🍃", mood: "Fresh & light", name: "Green Tea", price: "Rs. 299", priceValue: 299, note: "A homemade green tea blend with a clean, earthy flavor.", color: "#f2efe2", accent: "#9cb804" },
+  { id: "green-tea", badge: "GT", icon: "🍃", mood: "Fresh & light", name: "Green Tea", price: "Rs. 299", priceValue: 299, note: "A clean, earthy tea with a fresh finish.", color: "#f2efe2", accent: "#9cb804" },
   { id: "blue-tea", badge: "BT", icon: "🫖", mood: "Floral blend", name: "Blue Tea", price: "Rs. 399", priceValue: 399, note: "A floral tea blend for a gentle, unhurried break.", color: "#edf3e2", accent: "#aecb7a" },
   { id: "pink-tea", badge: "PT", icon: "🌸", mood: "Rose blend", name: "Pink Tea", price: "Rs. 399", priceValue: 399, note: "A soothing rose blend with a light floral taste.", color: "#f1e8df", accent: "#b56d9d" },
   { id: "meetha-pan", badge: "MP", icon: "🌿", mood: "Pan inspired", name: "Meetha Pan", price: "Rs. 299", priceValue: 299, note: "A traditional sweet pan-inspired blend with a refreshing finish.", color: "#eee9d8", accent: "#8f7a55" },
@@ -217,7 +217,7 @@ export default function TeaOrderPage({ onBack, onEnter }) {
             <div style={{ position: "absolute", width: 220, height: 220, borderRadius: "50%", top: -70, right: -60, background: "rgba(255,255,255,0.12)" }} />
             <div style={{ position: "absolute", width: 160, height: 160, borderRadius: "50%", bottom: -50, right: 80, background: "rgba(255,255,255,0.10)" }} />
             <div style={{ position: "relative", zIndex: 1 }}>
-              <span style={{ display: "inline-block", background: "rgba(255,255,255,0.14)", border: "1px solid rgba(255,255,255,0.25)", padding: "6px 14px", borderRadius: 20, fontSize: 12, fontWeight: 700, letterSpacing: 1 }}>HOMEMADE WELLNESS TEAS</span>
+              <span style={{ display: "inline-block", background: "rgba(255,255,255,0.14)", border: "1px solid rgba(255,255,255,0.25)", padding: "6px 14px", borderRadius: 20, fontSize: 12, fontWeight: 700, letterSpacing: 1 }}>REAL TEA & HERBAL BLENDS</span>
               <h2 style={{ margin: "16px 0 10px", fontSize: 40, fontWeight: 900, lineHeight: 1.05 }}>Order directly from the tea page</h2>
               <p style={{ margin: "0 0 22px", color: "rgba(255,255,255,0.92)", fontSize: 15, lineHeight: 1.8, maxWidth: 430 }}>
                 Browse all 5 tea options here, see the exact total instantly, and place the order online or on WhatsApp.
@@ -245,7 +245,7 @@ export default function TeaOrderPage({ onBack, onEnter }) {
             <p style={{ margin: "0 0 10px", color: palette.accentText, fontSize: 12, fontWeight: 800, letterSpacing: 1 }}>WHY ORDER HERE</p>
             <div style={{ display: "grid", gap: 12 }}>
               {[
-                "Choose from all 5 wellness tea options",
+                "Choose from 5 tea and herbal blend options",
                 "See total instantly, including COD charges",
                 "Place online or continue on WhatsApp",
                 "Send delivery address and notes in one step",

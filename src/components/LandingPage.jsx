@@ -17,7 +17,7 @@ export default function LandingPage({ onEnter, onTeaPage }) {
   };
 
   const teaProducts = [
-    { id: "green-tea", emoji: "🍃", mood: "Fresh & light", name: "Green Tea", price: "Rs. 299", note: "A homemade green tea blend with a clean, earthy flavor.", color: "#f0fff4" },
+    { id: "green-tea", emoji: "🍃", mood: "Fresh & light", name: "Green Tea", price: "Rs. 299", note: "A clean, earthy tea with a fresh finish.", color: "#f0fff4" },
     { id: "blue-tea", emoji: "🫖", mood: "Floral blend", name: "Blue Tea", price: "Rs. 399", note: "A floral tea blend for a gentle, unhurried break.", color: "#eff6ff" },
     { id: "pink-tea", emoji: "🌸", mood: "Rose blend", name: "Pink Tea", price: "Rs. 399", note: "A soothing rose blend with a light floral taste.", color: "#fff0f6" },
     { id: "meetha-pan", emoji: "🌿", mood: "Pan inspired", name: "Meetha Pan", price: "Rs. 299", note: "A traditional sweet pan-inspired blend with a refreshing finish.", color: "#fefce8" },
@@ -230,7 +230,7 @@ export default function LandingPage({ onEnter, onTeaPage }) {
           <div style={{ textAlign: "center", marginBottom: 36 }}>
             <span style={{ background: "#e5ecd9", color: palette.primaryDark, padding: "6px 16px", borderRadius: 20, fontSize: 12, fontWeight: 700, letterSpacing: 1 }}>WELLNESS OPTIONS</span>
             <h2 style={{ fontSize: 34, fontWeight: 900, margin: "14px 0 10px", color: "#1e1030" }}>Choose Your Wellness Path</h2>
-            <p style={{ color: palette.textSoft, fontSize: 15, margin: 0 }}>Gym memberships and homemade wellness teas — all in one place.</p>
+            <p style={{ color: palette.textSoft, fontSize: 15, margin: 0 }}>Gym memberships, real tea leaves, and herbal blends — all in one place.</p>
           </div>
           <div className="grid-2" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
             <div className="hover-lift" style={{ background: "#fff", border: `1px solid ${palette.border}`, borderRadius: 22, padding: 28, boxShadow: "0 10px 30px rgba(93,112,68,0.08)" }}>
@@ -241,8 +241,8 @@ export default function LandingPage({ onEnter, onTeaPage }) {
             </div>
             <div className="hover-lift" style={{ background: "#fff", border: `1px solid ${palette.border}`, borderRadius: 22, padding: 28, boxShadow: "0 10px 30px rgba(93,112,68,0.08)" }}>
               <div style={{ width: 54, height: 54, borderRadius: 16, background: palette.primarySoft, color: palette.primaryDark, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 18, marginBottom: 12 }}>TEA</div>
-              <h3 style={{ margin: "0 0 8px", fontSize: 22, fontWeight: 900, color: "#1e1030" }}>Homemade Wellness Teas</h3>
-              <p style={{ margin: "0 0 18px", color: palette.textSoft, fontSize: 14, lineHeight: 1.8 }}>5 homemade wellness teas — green, blue, pink, meetha pan, and hormonal + multivitamin.</p>
+              <h3 style={{ margin: "0 0 8px", fontSize: 22, fontWeight: 900, color: "#1e1030" }}>100% Real Leaf Teas & Herbal Blends</h3>
+              <p style={{ margin: "0 0 18px", color: palette.textSoft, fontSize: 14, lineHeight: 1.8 }}>Explore 5 tea and herbal blend options, including green, blue, pink, meetha pan, and herbal blends.</p>
               <button onClick={onTeaPage} className="hover-btn" style={{ display: "inline-block", padding: "12px 22px", borderRadius: 12, border: "none", background: `linear-gradient(135deg,${palette.accent},${palette.primaryDark})`, color: "#fff", fontWeight: 800, cursor: "pointer", fontSize: 14 }}>Open Tea Page</button>
             </div>
           </div>
@@ -254,8 +254,8 @@ export default function LandingPage({ onEnter, onTeaPage }) {
         <div style={{ maxWidth: 1000, margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: 40 }}>
             <span style={{ background: palette.primarySoft, color: palette.primaryDark, padding: "6px 16px", borderRadius: 20, fontSize: 12, fontWeight: 700, letterSpacing: 1 }}>TEA SHOP</span>
-            <h2 style={{ fontSize: 36, fontWeight: 900, margin: "14px 0 10px", color: "#1e1030" }}>Trainer's Homemade Teas</h2>
-            <p style={{ color: palette.textSoft, fontSize: 15, margin: 0 }}>5 handcrafted wellness blends — order from the dedicated tea page.</p>
+            <h2 style={{ fontSize: 36, fontWeight: 900, margin: "14px 0 10px", color: "#1e1030" }}>100% Real Leaf Teas & Herbal Blends</h2>
+            <p style={{ color: palette.textSoft, fontSize: 15, margin: 0 }}>5 tea and herbal blend options — order from the dedicated tea page.</p>
           </div>
           <div className="grid-6" style={{ display: "grid", gap: 16, marginBottom: 28 }}>
             {teaProducts.map((tea) => (
