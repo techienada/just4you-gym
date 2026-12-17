@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { EXERCISE_LIBRARY } from "../workoutLibrary";
-import ExercisePreview from "./ExercisePreview";
+import ExerciseMedia from "./ExerciseMedia";
 
 const categories = ["All", ...new Set(EXERCISE_LIBRARY.map((exercise) => exercise.muscle))];
 const panel = { background: "#fff", border: "1px solid #ded7c2", borderRadius: 16, padding: 16 };
@@ -16,7 +16,6 @@ export default function ExerciseLibrary({ assignedExercises = [], onAdd, compact
       name: item.name,
       muscle: item.body_part || "Custom",
       equipment: "Ask your trainer",
-      movement: item.movement || "general",
       cue: item.cue || "Follow the demonstration slowly and ask your trainer to check your form.",
       custom: true,
     }));
@@ -43,13 +42,9 @@ export default function ExerciseLibrary({ assignedExercises = [], onAdd, compact
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selectedExercise]);
 
-  const videoSearchUrl = selectedExercise
-    ? `https://pixabay.com/videos/search/${encodeURIComponent(`${selectedExercise.name} exercise`)}/`
-    : "";
-
   return <section style={panel} aria-label={title}>
     <div style={{ display: "flex", alignItems: "start", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 12 }}>
-      <div><h3 style={{ margin: 0, fontSize: 18, color: "#1e1030" }}>🏋️ {title}</h3><p style={{ margin: "4px 0 0", color: "#6d705f", fontSize: 12 }}>{EXERCISE_LIBRARY.length} built-in moves · tap a preview to see details</p></div>
+      <div><h3 style={{ margin: 0, fontSize: 18, color: "#1e1030" }}>🏋️ {title}</h3><p style={{ margin: "4px 0 0", color: "#6d705f", fontSize: 12 }}>{EXERCISE_LIBRARY.length} built-in moves · tap a photo for full instructions and any verified video</p></div>
       <label style={{ fontSize: 12, color: "#6d705f", fontWeight: 700 }}>SEARCH EXERCISES<input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Try squat, shoulders, band…" style={{ display: "block", width: "min(100%, 280px)", marginTop: 5, padding: "10px 12px", borderRadius: 10, border: "1px solid #d8d4bf", font: "inherit" }} /></label>
     </div>
     <div role="group" aria-label="Filter exercises by muscle group" style={{ display: "flex", gap: 7, overflowX: "auto", paddingBottom: 8, marginBottom: 10 }}>
@@ -57,11 +52,11 @@ export default function ExerciseLibrary({ assignedExercises = [], onAdd, compact
     </div>
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(200px,1fr))", gap: 10, maxHeight: compact ? 400 : 620, overflowY: "auto", padding: 2 }}>
       {library.map((exercise) => <article key={exercise.id} style={{ border: "1px solid #e5e0d0", borderRadius: 13, padding: 10, background: "#fffdf8" }}>
-        <button type="button" className="exercise-preview-button" onClick={() => setSelectedExercise(exercise)} aria-label={`Open ${exercise.name} demonstration and instructions`}>
-          <ExercisePreview exercise={exercise} compact={compact} />
-          <span className="exercise-preview-button__hint">View larger · instructions</span>
+        <button type="button" className="exercise-preview-button" onClick={() => setSelectedExercise(exercise)} aria-label={`Open ${exercise.name} photo and instructions`}>
+          <ExerciseMedia exercise={exercise} compact />
+          <span className="exercise-preview-button__hint">View photo · instructions</span>
         </button>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "start", marginTop: 7 }}><div><h4 style={{ margin: 0, fontSize: 13, color: "#1e1030" }}>{exercise.name}</h4><p style={{ margin: "3px 0 0", fontSize: 11, color: "#6d705f" }}>{exercise.muscle} · {exercise.equipment}</p></div>{exercise.custom && <span title="New exercise · uses a general motion preview" style={{ fontSize: 9, color: "#5a743a", fontWeight: 800 }}>NEW</span>}</div>
+        <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "start", marginTop: 7 }}><div><h4 style={{ margin: 0, fontSize: 13, color: "#1e1030" }}>{exercise.name}</h4><p style={{ margin: "3px 0 0", fontSize: 11, color: "#6d705f" }}>{exercise.muscle} · {exercise.equipment}</p></div>{exercise.custom && <span title="Trainer-added exercise" style={{ fontSize: 9, color: "#5a743a", fontWeight: 800 }}>NEW</span>}</div>
         {compact ? <p style={{ margin: "7px 0", minHeight: 42, color: "#565c4d", fontSize: 11, lineHeight: 1.5 }}>{exercise.cue}</p> : <div style={{ margin: "8px 0", padding: "9px 10px", borderRadius: 10, background: "#f5f7ef" }}><strong style={{ color: "#4c6534", fontSize: 11 }}>How to do it</strong><ol style={{ margin: "5px 0 0", paddingLeft: 18, color: "#565c4d", fontSize: 11, lineHeight: 1.55 }}>{getInstructionSteps(exercise).map((step, index) => <li key={index} style={{ paddingLeft: 2, marginBottom: 4 }}>{step}</li>)}</ol></div>}
         {onAdd && <button type="button" onClick={() => onAdd(exercise)} style={{ width: "100%", border: 0, borderRadius: 9, padding: 8, cursor: "pointer", background: "#e9efdd", color: "#4c6534", fontWeight: 800 }}>Add to workout</button>}
       </article>)}
@@ -74,9 +69,7 @@ export default function ExerciseLibrary({ assignedExercises = [], onAdd, compact
           <div>
             <h3 id="exercise-detail-title">{selectedExercise.name}</h3>
             <p className="exercise-detail-meta">{selectedExercise.muscle} · {selectedExercise.equipment}</p>
-            <ExercisePreview exercise={selectedExercise} />
-            <a className="exercise-pixabay-link" href={videoSearchUrl} target="_blank" rel="noreferrer">Watch how to do {selectedExercise.name} ↗</a>
-            <p className="exercise-pixabay-note">Video search opens in a new tab. Follow the written steps above and use a comfortable range of motion.</p>
+            <ExerciseMedia exercise={selectedExercise} />
           </div>
           <div className="exercise-detail-instructions">
             <h4>How to do it</h4>

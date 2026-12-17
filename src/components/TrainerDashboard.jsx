@@ -1898,7 +1898,7 @@ export default function TrainerDashboard({ onLogout, user }) {
             <div className="t-row" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, marginBottom: 16 }}>
               <div>
                 <h2 style={{ fontSize: 22, fontWeight: 800, marginBottom: 4 }}>Tea Orders</h2>
-                <p style={{ color: "#6d705f", fontSize: 13 }}>Review order workflow, payment collection, and homemade tea orders from the website.</p>
+                <p style={{ color: "#6d705f", fontSize: 13 }}>Review order workflow, payment collection, and tea orders placed through the website.</p>
               </div>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                 <input placeholder="Search tea orders" value={teaSearch} onChange={(e) => setTeaSearch(e.target.value)} style={{ ...styles.input, width: 180, marginBottom: 0 }} />

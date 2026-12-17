@@ -3,7 +3,7 @@ import { supabase } from "../supabase";
 import { ASSESSMENT_FIELDS, calcAssessmentBMI, createDefaultAssessment, fetchMemberAssessments, getAssessmentBMICategory, getBodyFatStatus, saveMemberAssessment } from "../memberAssessments";
 import { getMemberPhoto } from "../memberPhotos";
 import ExerciseLibrary from "./ExerciseLibrary";
-import ExercisePreview from "./ExercisePreview";
+import ExerciseMedia from "./ExerciseMedia";
 
 const UPI_ID = "919014944750@axlm";
 const UPI_NAME = "Amatul Gaffar";
@@ -451,7 +451,7 @@ export default function MemberDashboard({ member, onLogout }) {
             <div style={{ display: "grid", gap: 10, marginBottom: 28 }}>
               {todayWorkout.map((workout, i) => (
                 <div key={i} style={{ ...card, display: "flex", alignItems: "center", gap: 14, marginBottom: 0 }}>
-                  <div style={{ width: 86, flexShrink: 0 }}><ExercisePreview exercise={workout} compact /></div>
+                  <div style={{ width: 150, flexShrink: 0 }}><ExerciseMedia exercise={workout} compact /></div>
                   <div style={{ flex: 1 }}>
                     <p style={{ margin: "0 0 3px", fontWeight: 700, fontSize: 15 }}>{workout.name}</p>
                     <p style={{ margin: 0, color: "#6d705f", fontSize: 12 }}>{workout.muscle}</p>
